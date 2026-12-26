@@ -84,6 +84,24 @@ pytest
 
 Tests that take the `K` fixture run once for each model; tests of the modules both models share run once.
 
+## Disclaimer
+
+caramelab is an independent, open-source research and engineering project, not a commercial product or service.
+It is provided "AS IS", without warranties or conditions of any kind, as set out in the Apache License, Version 2.0.
+There is no guarantee of the accuracy of its predictions, or of reliability, availability, fitness for a
+particular purpose, or uninterrupted operation.
+
+Predictions, including forecasts, are estimates and may be inaccurate or unsuitable for a particular application.
+Before relying on caramelab, validate it against your own data, requirements and operating conditions, and put
+appropriate safeguards in place. You are responsible for the decisions you make using its outputs.
+
+caramelab is not designed or certified for safety-critical applications, where an error could cause harm or
+significant loss. Published benchmark results apply to the documented datasets, configurations and evaluation
+protocols, and do not guarantee comparable performance on other data.
+
+Maintenance, updates and support are provided voluntarily, without any guaranteed response time or service level.
+Questions, bug reports and contributions are always welcome.
+
 ## License
 
 Apache License 2.0. See [LICENSE](https://github.com/YC-Leo/caramelab/blob/main/LICENSE).

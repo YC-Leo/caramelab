@@ -323,4 +323,4 @@ probabilities (`error_risk_probability` stays empty).
 
 ## License and citation
 
-Apache License 2.0. If you use Crepe in published work, please cite it using [`CITATION.cff`](https://github.com/YC-Leo/caramelab/blob/main/CITATION.cff).
+Apache License 2.0. Crepe is provided as is, without warranty; see the [disclaimer](https://github.com/YC-Leo/caramelab#disclaimer) before relying on its forecasts. If you use Crepe in published work, please cite it using [`CITATION.cff`](https://github.com/YC-Leo/caramelab/blob/main/CITATION.cff).
