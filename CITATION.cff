@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "caramelab"
+version: 0.1.0
+license: Apache-2.0
+authors:
+  - family-names: Chiang
+    given-names: Yadong
+repository-code: "https://github.com/YC-Leo/caramelab"

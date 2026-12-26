@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "caramelab"
+dynamic = ["version"]
+description = "An open lab for new machine-learning prediction algorithms; first release: two CPU-only forecasting models for hourly series, 1 to 7 days ahead"
+readme = "README.md"
+keywords = ["machine learning", "forecasting", "time series", "hourly", "scikit-learn"]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Yadong Chiang" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24.4", "pandas>=1.5", "scikit-learn>=1.2"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[project.urls]
+Documentation = "https://yc-leo.github.io/caramelab/"
+Repository = "https://github.com/YC-Leo/caramelab"
+Changelog = "https://github.com/YC-Leo/caramelab/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+test = ["pytest>=7", "pytest-cov>=4"]
+docs = ["matplotlib>=3.6", "nbformat>=5", "nbclient>=0.8", "ipykernel>=6", "sphinx>=7", "pydata-sphinx-theme>=0.15", "myst-parser>=3"]
+dev = ["caramelab[test,docs]", "ruff>=0.5", "build>=1", "twine>=5"]
+
+[tool.setuptools.dynamic]
+version = { attr = "caramelab.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+caramelab = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 135
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+ignore = ["E702", "E731", "E741", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+# the summary field tables are one (name, group, description) row per line
+"src/caramelab/*/summary.py" = ["E501"]

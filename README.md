@@ -1,0 +1,89 @@
+# caramelab
+
+**An open lab for new machine-learning algorithms for prediction, and ways to combine them.**
+
+caramelab is a developer project that explores new machine-learning methods for prediction and how they can be
+combined to predict better. Each model is a separate submodule with its own method, API and documentation; models
+share no state, and you can use one without the others. New methods, combinations and evaluations are welcome: see
+[CONTRIBUTING.md](https://github.com/YC-Leo/caramelab/blob/main/CONTRIBUTING.md).
+
+The first release contains two forecasting models for non-negative hourly series, 1 to 7 days ahead. Both run on a
+CPU, need no neural network and no pretrained weights, and learn each series on its own.
+
+> **Status: 0.1.0 beta.** The interface may still change before 1.0.
+
+## Models
+
+| Model | Idea | Best for | Docs |
+|---|---|---|---|
+| `caramelab.affogato` | Forecasts each day's total and its hourly shape separately, then corrects each lead with its recent errors | 1–7 days ahead; noisier series | [README](docs/affogato/README.md) · [guide](docs/affogato/guide.md) |
+| `caramelab.crepe` | Finds past days whose lead-up looked like the recent days and averages what followed them | 1–7 days ahead; strong daily and weekly patterns | [README](docs/crepe/README.md) · [guide](docs/crepe/guide.md) |
+
+## Installation
+
+```bash
+pip install caramelab
+```
+
+Python 3.10 or newer, NumPy ≥ 1.24.4, pandas ≥ 1.5 and scikit-learn ≥ 1.2. No GPU and no compiled extensions.
+
+## Quick start
+
+```python
+from caramelab.affogato import Affogato
+from caramelab.crepe import Crepe
+
+# y: a pandas Series of hourly values with a DatetimeIndex
+week = Affogato().fit(y).predict(horizon=168)
+tomorrow = Crepe().fit(y).predict(horizon=24)
+```
+
+Both models follow the familiar `fit` / `predict` pattern and also offer `update` (add new observations; the
+model refits only on its schedule, every `refit_months`, or when asked), `predict_bundle`, `forecast_many` for many series, `save` / `load`, optional external inputs (weather,
+calendar or any other forecastable driver), a target resolution for count data and an optional annual memory. See
+each model's README for details and benchmark results.
+
+### One API for both models
+
+| Call | Both models |
+|---|---|
+| `fit(y, timestamps, holidays, exog, exog_forecasts, exog_variables)` | Crepe also takes `retrieval_variables` |
+| `predict(horizon=24, exog, exog_forecasts)` | columns forecast, lead_day, issue_date, status |
+| `predict_peak(horizon=24, ...)` | columns lead_day, date, peak_time, peak_hour, then peak_value (Affogato) or peak_confidence (Crepe), status |
+| `forecast_diagnostics(horizon=24, ...)`, `exog_diagnostics(horizon=24)` | one table each; `exog_diagnostics` columns stage, lead_day, variable, relevance, used, effect, train_rows |
+| `update`, `describe_series`, `annual_report`, `save` / `load`, `forecast_many(df, horizon=24, ...)` | same arguments |
+
+Uncertainty is where the models differ by design: Affogato's `predict_quantiles` gives day-part intervals from the
+model's own past errors, Crepe's `predict_scenarios` gives the range of similar past situations. Neither range is
+guaranteed to hold its nominal coverage on new data. Horizons are whole days, 24 to 168 hours; the default is 24 for
+both. A horizon counts local calendar days, not elapsed hours: with time-zone-aware timestamps, a forecast day on
+which clocks go forward has 23 rows, and one on which they go back has 24 rows, the repeated hour holding the sum of
+both. Use naive or UTC timestamps if you need exactly 24 rows per day.
+
+### scikit-learn conventions
+
+The models are forecasters, not `X, y` estimators, so they do not go inside a scikit-learn `Pipeline` or
+`GridSearchCV`. They do follow scikit-learn's conventions wherever these apply:
+
+- all settings are constructor parameters, readable with `get_params()` and changeable with `set_params()`;
+  `sklearn.base.clone(model)` returns an unfitted copy with the same settings;
+- `fit` returns the model, so calls chain; `predict` never changes the model;
+- using a model before `fit` raises `NotFittedError`, which is also a `sklearn.exceptions.NotFittedError`, and
+  `sklearn.utils.validation.check_is_fitted` works;
+- bad input raises `InputError` (a `ValueError`); unknown parameters raise `ValueError`;
+- fitted models can be pickled (for example to send them to worker processes); `save` / `load` is the portable,
+  pickle-free format for storing models;
+- results are deterministic: the same data and settings give the same forecast, so there is no `random_state`.
+
+## Development
+
+```bash
+pip install -e ".[dev]"
+pytest
+```
+
+Tests that take the `K` fixture run once for each model; tests of the modules both models share run once.
+
+## License
+
+Apache License 2.0. See [LICENSE](https://github.com/YC-Leo/caramelab/blob/main/LICENSE).

@@ -1,0 +1,3 @@
+include LICENSE NOTICE README.md CHANGELOG.md CITATION.cff
+recursive-include tests *.py *.npz *.json
+prune .github

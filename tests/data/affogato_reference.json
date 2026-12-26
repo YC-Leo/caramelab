@@ -1,0 +1,9 @@
+{
+ "start": "2023-01-02",
+ "days": 500,
+ "seeds": [
+  1,
+  2
+ ],
+ "note": "Reference forecasts of caramelab 0.1.0 on the synthetic series in this file."
+}
