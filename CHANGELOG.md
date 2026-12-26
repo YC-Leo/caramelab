@@ -2,7 +2,7 @@
 
 All notable changes to caramelab are documented here. Versions follow semantic versioning.
 
-## [0.1.0] - unreleased
+## [0.1.0] - 2026-12-26
 
 First release, with two independent forecasting models for non-negative hourly series:
 
