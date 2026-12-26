@@ -130,8 +130,8 @@ baselines here are simple ones, not published state-of-the-art models.
   is missing.
 - **Code:** the tables and the other figures on this page were computed with a separate evaluation
   harness that is not part of the package. The *released 0.1.0* rows come from a second run of the same protocol
-  on all 165 taxi zones, with code whose forecasts the 0.1.0 package reproduces bit for bit (checked on a random
-  sample of 21 zones). Citi Bike was not re-run.
+  on all 165 taxi zones, with code whose forecasts the 0.1.0 package reproduces bit for bit (checked on 21 zones,
+  18 of them sampled at random from the other 162). Citi Bike was not re-run.
 
 <details>
 <summary>Zone ids (array index in the source data)</summary>

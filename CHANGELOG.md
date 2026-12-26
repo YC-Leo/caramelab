@@ -18,6 +18,5 @@ Both follow scikit-learn's conventions: `get_params` / `set_params`, `sklearn.ba
 An API reference site is built from the docstrings.
 
 Requires NumPy 1.24.4 or newer. The OpenBLAS library bundled with NumPy 1.23 wheels (0.3.20) returns wrong results for
-linear solves (`numpy.linalg.solve`) and for some matrix products with a transposed operand (`A.T @ B`) on processors
-with AVX-512 BF16 support when it selects its Cooperlake kernel (for example, recent Intel Xeon servers), which
-silently distorts forecasts.
+linear solves (`numpy.linalg.solve`) on processors with AVX-512 BF16 support when it selects its Cooperlake kernel
+(for example, recent Intel Xeon servers), which silently distorts forecasts.
