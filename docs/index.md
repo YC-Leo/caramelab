@@ -23,6 +23,14 @@ crepe/BENCHMARKS
 
 ```{toctree}
 :hidden:
+:caption: dessertfab (beta)
+
+dessertfab/README
+dessertfab/contract
+```
+
+```{toctree}
+:hidden:
 :caption: Reference
 
 api/affogato

@@ -1,0 +1,773 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://raw.githubusercontent.com/YC-Leo/caramelab/main/docs/dessertfab/contract-1.0.schema.json",
+ "title": "dessertfab contract 1.0",
+ "type": "object",
+ "required": [
+  "format",
+  "meta",
+  "components",
+  "edges"
+ ],
+ "properties": {
+  "format": {
+   "const": "dessertfab-contract/1.0"
+  },
+  "meta": {
+   "type": "object",
+   "required": [
+    "mode"
+   ],
+   "properties": {
+    "mode": {
+     "enum": [
+      "structure",
+      "trace",
+      "hybrid",
+      "declared",
+      "import"
+     ]
+    },
+    "python": {
+     "type": "string"
+    },
+    "created": {
+     "type": "string"
+    },
+    "title": {
+     "type": "string"
+    },
+    "factory_format": {
+     "type": "string"
+    },
+    "libraries": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "architecture": {
+     "type": "object",
+     "properties": {
+      "stages": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "blocks": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "by": {
+          "type": "string"
+         },
+         "stages": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "entries": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "members": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "adapters": {
+     "type": "object",
+     "properties": {
+      "used": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "errors": {
+       "type": "array",
+       "items": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "coverage": {
+     "type": "object"
+    },
+    "sampling": {
+     "type": "object"
+    },
+    "review": {
+     "type": "boolean"
+    },
+    "warnings": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "diff": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "diff_rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "key",
+       "change",
+       "detail"
+      ],
+      "properties": {
+       "key": {
+        "type": "string"
+       },
+       "change": {
+        "type": "string"
+       },
+       "detail": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "diff_removed": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "key",
+       "name",
+       "kind"
+      ],
+      "properties": {
+       "key": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "kind": {
+        "type": "string"
+       },
+       "parent": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "diff_limits": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "components": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "kind"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "name": {
+      "type": "string"
+     },
+     "qualname": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "object",
+       "function",
+       "method",
+       "input",
+       "output",
+       "external"
+      ]
+     },
+     "role": {
+      "type": "string"
+     },
+     "family": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "recognized_by": {
+      "type": "string"
+     },
+     "settings": {
+      "type": "object"
+     },
+     "changed": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "defaults_unknown": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "origin": {
+      "enum": [
+       "declared",
+       "discovered",
+       "observed"
+      ]
+     },
+     "dessert": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "minor": {
+      "type": "boolean"
+     },
+     "ran": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "raised": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "unresolved": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "source": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "key": {
+      "type": "string",
+      "minLength": 1
+     },
+     "stages": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "doc": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "required": [
+       "summary"
+      ],
+      "properties": {
+       "summary": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       },
+       "inherited": {
+        "type": "boolean"
+       }
+      }
+     },
+     "code": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "properties": {
+       "path": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "start": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "end": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "fingerprint": {
+        "type": "string"
+       },
+       "constants": {
+        "type": "object"
+       },
+       "external": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "redacted": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "defined_in": {
+        "type": "string"
+       },
+       "decorated": {
+        "type": "boolean"
+       }
+      }
+     },
+     "fitted": {
+      "enum": [
+       true,
+       false,
+       null,
+       "partial"
+      ]
+     },
+     "opaque": {
+      "type": "boolean"
+     },
+     "library_calls": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "identity": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "minLength": 1
+     },
+     "inventory": {
+      "enum": [
+       "complete",
+       "limited",
+       "not read",
+       "opaque",
+       "adapter",
+       "library"
+      ]
+     },
+     "state": {
+      "type": "object",
+      "required": [
+       "writes",
+       "reads"
+      ],
+      "properties": {
+       "writes": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "reads": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "block": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "invocations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "component",
+     "method"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "component": {
+      "type": "string"
+     },
+     "method": {
+      "type": "string"
+     },
+     "count": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "seconds": {
+      "type": "number",
+      "minimum": 0
+     },
+     "inputs": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "port": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "artifact": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "in_place": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "outputs": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "port": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "artifact": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "in_place": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "aggregate": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "artifacts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "component": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "port": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "ports": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "component",
+     "name",
+     "direction"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "component": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "direction": {
+      "enum": [
+       "in",
+       "out"
+      ]
+     },
+     "artifact": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "edges": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "src",
+     "dst",
+     "source",
+     "evidence"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "data",
+       "control",
+       "depends",
+       "call",
+       "state"
+      ]
+     },
+     "src": {
+      "type": "string"
+     },
+     "dst": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "evidence": {
+      "enum": [
+       "observed",
+       "declared",
+       "inferred",
+       "potential",
+       "unknown"
+      ]
+     },
+     "evidence_counts": {
+      "type": "object",
+      "propertyNames": {
+       "enum": [
+        "observed",
+        "declared",
+        "inferred",
+        "potential",
+        "unknown"
+       ]
+      },
+      "additionalProperties": {
+       "type": "integer",
+       "minimum": 0
+      }
+     },
+     "label": {
+      "type": "string"
+     },
+     "labels": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "count": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "immediate": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "src_port": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "dst_port": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "artifact": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "loop": {
+      "type": "boolean"
+     },
+     "port_pairs": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     },
+     "artifacts": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "handoffs": {
+      "type": "object",
+      "propertyNames": {
+       "enum": [
+        "direct",
+        "ancestry",
+        "unknown"
+       ]
+      },
+      "additionalProperties": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    }
+   }
+  },
+  "containers": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "component",
+     "members"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "component": {
+      "type": "string"
+     },
+     "members": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "loop": {
+      "type": [
+       "object",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "events": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "t",
+     "type",
+     "component"
+    ],
+    "properties": {
+     "t": {
+      "type": "number",
+      "minimum": 0
+     },
+     "type": {
+      "type": "string"
+     },
+     "component": {
+      "type": "string"
+     },
+     "method": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "info": {
+      "type": "object"
+     }
+    }
+   }
+  },
+  "coverage": {
+   "type": "object"
+  },
+  "views": {
+   "type": "object"
+  }
+ }
+}

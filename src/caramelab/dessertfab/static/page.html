@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>__CSS__</style>
+</head>
+<body>
+<header>
+  <h1>__TITLE__</h1><span class="tag" id="modeTag"></span>
+  <p class="sub"><span id="shown"></span><span id="sub"></span></p>
+</header>
+<div class="bar">
+  <div class="ctl"><span>Theme</span><div class="seg" id="theme"></div></div>
+  <div class="ctl"><span>Labels</span><div class="seg" id="labels"></div></div>
+  <div class="ctl"><span>Detail</span><div class="seg" id="detail"></div></div>
+  <div class="ctl"><span>Find</span><input id="find" type="search" placeholder="name or key" aria-label="Find a part by name or key"></div>
+  <div class="ctl"><span>Playback</span><div class="player">
+    <button class="btn" id="play" type="button">Pause</button>
+    <button class="btn" id="restart" type="button">Restart</button>
+    <label>speed <select id="speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option><option>4</option><option>8</option></select></label>
+    <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Timeline">
+    <span id="clock"></span>
+  </div></div>
+</div>
+<div class="legend" id="legend"></div>
+<main>
+  <div id="wrap"><div id="stage"><canvas id="c"></canvas></div></div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<details open><summary>All stations (table view)</summary>
+  <table id="list"><thead><tr><th>Station</th><th>Code</th><th>Role</th><th>Confidence</th><th>Calls</th><th>Changed settings</th></tr></thead><tbody></tbody></table>
+</details>
+<script id="factory-data" type="application/json">__DATA__</script>
+<script>__JS__</script>
+</body>
+</html>

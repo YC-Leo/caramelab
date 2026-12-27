@@ -1,7 +1,8 @@
 # Builds the distributions and publishes them with PyPI Trusted Publishing (OIDC): no tokens are stored anywhere.
 # Publishing needs: (1) a trusted publisher configured on TestPyPI / PyPI for this repository and workflow,
 # (2) GitHub environments "testpypi" and "pypi", with required reviewers on "pypi".
-# It runs only when started by hand (workflow_dispatch) and never on push.
+# It runs only when started by hand (workflow_dispatch) and never on push. It builds the exact commit it was started
+# on, which must be on main or a version tag; the built wheel is tested before either publish job can run.
 name: Release
 
 on:
@@ -21,12 +22,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: build only from main or a version tag
+        run: |
+          echo "Building ${GITHUB_REF} at ${GITHUB_SHA}"
+          case "${GITHUB_REF}" in refs/heads/main|refs/tags/v*) ;; *) echo "::error::start the release from main or a v* tag"; exit 1;; esac
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install build twine
       - run: python -m build
       - run: twine check --strict dist/*
+      - name: the version in the package matches a version tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: ls dist/ | grep -q -- "-${GITHUB_REF_NAME#v}-py3-none-any.whl" || { echo "::error::tag and package version differ"; exit 1; }
+      - name: test the built wheel in a clean environment
+        run: |
+          python -m venv /tmp/clean
+          /tmp/clean/bin/pip install "$(ls dist/*.whl)[test]"
+          # src/ is never on the path here, so the tests import the installed wheel; the check below proves it
+          /tmp/clean/bin/python -c "import caramelab; assert 'site-packages' in caramelab.__file__, caramelab.__file__"
+          /tmp/clean/bin/python -m pytest -q -m "not slow"
       - uses: actions/upload-artifact@v7
         with:
           name: dist
