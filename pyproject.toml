@@ -28,6 +28,8 @@ Changelog = "https://github.com/YC-Leo/caramelab/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 test = ["pytest>=7", "pytest-cov>=4"]
+mlflow = ["mlflow>=2.10"]
+cloud = ["fsspec>=2023.1"]
 docs = ["matplotlib>=3.6", "nbformat>=5", "nbclient>=0.8", "ipykernel>=6", "sphinx>=7", "pydata-sphinx-theme>=0.15", "myst-parser>=3"]
 dev = ["caramelab[test,docs]", "ruff>=0.5", "build>=1", "twine>=5"]
 
@@ -38,10 +40,14 @@ version = { attr = "caramelab.__version__" }
 where = ["src"]
 
 [tool.setuptools.package-data]
-caramelab = ["py.typed"]
+caramelab = ["py.typed", "dessertfab/static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "recording: uses the experimental dessertfab recorder",
+    "slow: takes more than a few seconds; run in the full CI job",
+]
 
 [tool.ruff]
 line-length = 135

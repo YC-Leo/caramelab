@@ -7,8 +7,10 @@ combined to predict better. Each model is a separate submodule with its own meth
 share no state, and you can use one without the others. New methods, combinations and evaluations are welcome: see
 [CONTRIBUTING.md](https://github.com/YC-Leo/caramelab/blob/main/CONTRIBUTING.md).
 
-The first release contains two forecasting models for non-negative hourly series, 1 to 7 days ahead. Both run on a
-CPU, need no neural network and no pretrained weights, and learn each series on its own.
+The first release contains two forecasting models for non-negative hourly series, 1 to 7 days ahead, and
+dessertfab, a tool that draws the architecture of an ML model or pipeline and shows what changed between two
+versions. The models run on a CPU, need no neural network and no pretrained weights, and learn each series on its
+own.
 
 > **Status: 0.1.0 beta.** The interface may still change before 1.0.
 
@@ -18,6 +20,23 @@ CPU, need no neural network and no pretrained weights, and learn each series on 
 |---|---|---|---|
 | `caramelab.affogato` | Forecasts each day's total and its hourly shape separately, then corrects each lead with its recent errors | 1–7 days ahead; noisier series | [README](docs/affogato/README.md) · [guide](docs/affogato/guide.md) |
 | `caramelab.crepe` | Finds past days whose lead-up looked like the recent days and averages what followed them | 1–7 days ahead; strong daily and weekly patterns | [README](docs/crepe/README.md) · [guide](docs/crepe/guide.md) |
+
+## Tools
+
+| Tool | What it does | Status | Docs |
+|---|---|---|---|
+| `caramelab.dessertfab` | Draws a model or pipeline (your own classes and functions, scikit-learn, PyTorch) as an interactive pixel-art factory page, from its objects and source code, without training or calling it; compares two versions part by part | Blueprint and comparison: beta. Recording a run: experimental | [guide](docs/dessertfab/README.md) |
+
+```python
+from caramelab import dessertfab as fab
+
+fab.blueprint(model).to_html('model.html')               # one call: the architecture as a page
+fab.compare(old_model, new_model).to_html('diff.html')   # what changed between two versions
+```
+
+dessertfab reads code statically: a call it cannot prove is shown as `potential`, code it cannot read is drawn as an
+opaque box, and the page's coverage line says how much was read. It shows inline in IPython and Jupyter; other
+notebook front ends have not been tested. See [What it cannot tell you](docs/dessertfab/README.md#what-it-cannot-tell-you).
 
 ## Installation
 
