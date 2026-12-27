@@ -21,6 +21,7 @@ def test_guide_runs(tmp_path, monkeypatch):
         need = re.match(r'# requires: (\S+)\n', code)
         if m:
             (tmp_path / m.group(1)).write_text(code)
+            importlib.invalidate_caches()        # a module written while running: Python's folder cache may not see it yet
         elif need and importlib.util.find_spec(need.group(1)) is None:
             skipped.add(need.group(1))
         else:
