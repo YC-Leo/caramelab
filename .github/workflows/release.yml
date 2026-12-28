@@ -38,10 +38,11 @@ jobs:
       - name: test the built wheel in a clean environment
         run: |
           python -m venv /tmp/clean
-          /tmp/clean/bin/pip install "$(ls dist/*.whl)[test]"
+          /tmp/clean/bin/pip install "$(ls dist/*.whl)[test,lens]"
           # src/ is never on the path here, so the tests import the installed wheel; the check below proves it
           /tmp/clean/bin/python -c "import caramelab; assert 'site-packages' in caramelab.__file__, caramelab.__file__"
           /tmp/clean/bin/python -m pytest -q -m "not slow"
+          cd /tmp && /tmp/clean/bin/python "$GITHUB_WORKSPACE/tests/lens/smoke/wheel_smoke.py"
       - uses: actions/upload-artifact@v7
         with:
           name: dist
