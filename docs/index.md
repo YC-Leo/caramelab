@@ -31,6 +31,13 @@ dessertfab/contract
 
 ```{toctree}
 :hidden:
+:caption: CarameLens (beta)
+
+lens/README
+```
+
+```{toctree}
+:hidden:
 :caption: Reference
 
 api/affogato

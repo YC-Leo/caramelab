@@ -7,9 +7,9 @@ combined to predict better. Each model is a separate submodule with its own meth
 share no state, and you can use one without the others. New methods, combinations and evaluations are welcome: see
 [CONTRIBUTING.md](https://github.com/YC-Leo/caramelab/blob/main/CONTRIBUTING.md).
 
-The first release contains two forecasting models for non-negative hourly series, 1 to 7 days ahead, and
+The first release contains two forecasting models for non-negative hourly series, 1 to 7 days ahead;
 dessertfab, a tool that draws the architecture of an ML model or pipeline and shows what changed between two
-versions. The models run on a CPU, need no neural network and no pretrained weights, and learn each series on its
+versions; and CarameLens, a statistics-only audit of a dataset before any model is trained. The models run on a CPU, need no neural network and no pretrained weights, and learn each series on its
 own.
 
 > **Status: 0.1.0 beta.** The interface may still change before 1.0.
@@ -26,6 +26,7 @@ own.
 | Tool | What it does | Status | Docs |
 |---|---|---|---|
 | `caramelab.dessertfab` | Draws a model or pipeline (your own classes and functions, scikit-learn, PyTorch) as an interactive pixel-art factory page, from its objects and source code, without training or calling it; compares two versions part by part | Blueprint and comparison: beta. Recording a run: experimental | [guide](docs/dessertfab/README.md) |
+| `caramelab.lens` (CarameLens) | Audits a dataset before training, with statistics only: integrity, missingness, relevance, stability between partitions, feature geometry, unexplained target structure, label review candidates, candidate features, and whether structure is shared across entities. Comprehensive or modular offline reports, evidence tables and JSON, notebook display | Beta; needs `pip install "caramelab[lens]"` | [guide](docs/lens/README.md) |
 
 ```python
 from caramelab import dessertfab as fab
@@ -38,6 +39,19 @@ dessertfab reads code statically: a call it cannot prove is shown as `potential`
 opaque box, and the page's coverage line says how much was read. It shows inline in IPython and Jupyter; other
 notebook front ends have not been tested. See [What it cannot tell you](docs/dessertfab/README.md#what-it-cannot-tell-you).
 
+```python
+from caramelab import lens
+
+report = lens.audit(df, target="y", task="regression", roles={"entity": "store", "time": "date"},
+                    deployment="known_entity_future")
+report.to_bundle("audit")   # offline HTML report, CSV tables and evidence.json
+```
+
+CarameLens fits no predictive model and gives no quality score. Its findings are review candidates and conditional
+statistical evidence, not a certificate of feature sufficiency, a performance bound or proof of transfer to new
+entities; where a design cannot support a p-value it reports the effect and says why. See
+[Limits](docs/lens/README.md#limits).
+
 ## Installation
 
 ```bash
@@ -45,6 +59,7 @@ pip install caramelab
 ```
 
 Python 3.10 or newer, NumPy ≥ 1.24.4, pandas ≥ 1.5 and scikit-learn ≥ 1.2. No GPU and no compiled extensions.
+CarameLens also needs SciPy and Matplotlib: `pip install "caramelab[lens]"`.
 
 ## Quick start
 
